@@ -1,10 +1,10 @@
-name: Extract ZIP to Repository Root (Review Only)
+name: Extract ZIP Contents
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   extract:
@@ -13,58 +13,46 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          persist-credentials: true
 
-      - name: Extract ZIP into root for inspection
+      - name: Extract ZIP contents for review
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import zipfile
           from pathlib import Path
 
           archive = Path("sharepoint-bid.zip")
-          destination = Path(".").resolve()
+          output = Path("archive-review")
 
           if not archive.exists():
-              raise SystemExit("ZIP file not found!")
+              raise SystemExit("ERROR: sharepoint-bid.zip not found")
 
-          blocked = {
-              ".exe", ".dll", ".bat", ".cmd",
-              ".ps1", ".scr", ".msi", ".com"
-          }
+          output.mkdir(exist_ok=True)
 
           with zipfile.ZipFile(archive) as z:
               for item in z.infolist():
-                  target = (destination / item.filename).resolve()
+                  target = (output / item.filename).resolve()
 
-                  if not target.is_relative_to(destination):
-                      raise SystemExit(
-                          f"Unsafe path: {item.filename}"
-                      )
-
-                  if Path(item.filename).suffix.lower() in blocked:
-                      print(f"Skipped: {item.filename}")
-                      continue
+                  if not target.is_relative_to(output.resolve()):
+                      raise SystemExit("Unsafe archive path")
 
                   if item.is_dir():
                       continue
 
-                  print(f"Extracting: {item.filename}")
-                  z.extract(item, destination)
+                  print("Extracting:", item.filename)
+                  z.extract(item, output)
 
-          print("Extraction review completed.")
+          print("All archive entries extracted for review.")
           PY
 
-      - name: Upload extracted files for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: extracted-root-review
-          path: |
-            index.html
-            README.md
-            assets/
-          if-no-files-found: warn
-          retention-days: 3
+      - name: Commit review files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add archive-review/
+
+          git commit -m "Extract ZIP contents for security review" || echo "Nothing to commit"
+
+          git push origin HEAD:main
