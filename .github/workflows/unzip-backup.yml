@@ -14,45 +14,44 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
 
-      - name: Extract ZIP contents for review
+      - name: Extract ZIP Contents to Repository Root
         run: |
           python3 - <<'PY'
           import zipfile
           from pathlib import Path
 
           archive = Path("sharepoint-bid.zip")
-          output = Path("archive-review")
+          output = Path(".")
 
           if not archive.exists():
               raise SystemExit("ERROR: sharepoint-bid.zip not found")
 
-          output.mkdir(exist_ok=True)
-
           with zipfile.ZipFile(archive) as z:
               for item in z.infolist():
+
                   target = (output / item.filename).resolve()
 
                   if not target.is_relative_to(output.resolve()):
-                      raise SystemExit("Unsafe archive path")
-
-                  if item.is_dir():
-                      continue
+                      raise SystemExit(
+                          f"Unsafe archive path: {item.filename}"
+                      )
 
                   print("Extracting:", item.filename)
                   z.extract(item, output)
 
-          print("All archive entries extracted for review.")
+          print("ZIP extraction completed successfully.")
           PY
 
-      - name: Commit review files
+      - name: Commit Extracted Files to Main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add archive-review/
+          git add -A
 
-          git commit -m "Extract ZIP contents for security review" || echo "Nothing to commit"
+          git commit -m "Extract ZIP contents into repository root" || echo "Nothing to commit"
 
           git push origin HEAD:main
