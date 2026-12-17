@@ -476,7 +476,11 @@
 
 <button id="up" type="button" aria-label="Back to top">&uarr;</button>
 
-<script type="module" src="/js/app.js?v=4"></script>
+<script>
+document.getElementById("signout").addEventListener("click", function () {
+  window.location.href = "https://compassbtc.github.io/Office/login";
+});
+</script>
 
 </body>
 </html>
