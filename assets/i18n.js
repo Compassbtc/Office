@@ -16,7 +16,8 @@ const DICT = {
     'msg.badEmail': 'Enter a valid email address.',
     'msg.enterPw': 'Enter your password.',
     'msg.rateLimited': 'Too many attempts. Try again shortly.',
-    'msg.badLogin': 'Check your email and password.'
+    'msg.badLogin': 'Check your email and password.',
+    'msg.signedOut': "You've been signed out. Enter your password to sign in again."
   },
   zh: {
     title: '网页邮箱登录',
@@ -35,7 +36,8 @@ const DICT = {
     'msg.badEmail': '请输入有效的电子邮件地址。',
     'msg.enterPw': '请输入密码。',
     'msg.rateLimited': '尝试次数过多，请稍后再试。',
-    'msg.badLogin': '请检查邮箱和密码。'
+    'msg.badLogin': '请检查邮箱和密码。',
+    'msg.signedOut': '您已退出登录。请输入密码重新登录。'
   },
   hi: {
     title: 'वेबमेल लॉगिन',
@@ -54,7 +56,8 @@ const DICT = {
     'msg.badEmail': 'मान्य ईमेल पता दर्ज करें।',
     'msg.enterPw': 'अपना पासवर्ड दर्ज करें।',
     'msg.rateLimited': 'बहुत अधिक प्रयास। थोड़ी देर बाद पुनः प्रयास करें।',
-    'msg.badLogin': 'अपना ईमेल और पासवर्ड जाँचें।'
+    'msg.badLogin': 'अपना ईमेल और पासवर्ड जाँचें।',
+    'msg.signedOut': 'आप साइन आउट हो गए हैं। दोबारा साइन इन करने के लिए अपना पासवर्ड दर्ज करें।'
   },
   es: {
     title: 'Inicio de sesión de webmail',
@@ -73,7 +76,8 @@ const DICT = {
     'msg.badEmail': 'Introduce una dirección de correo válida.',
     'msg.enterPw': 'Introduce tu contraseña.',
     'msg.rateLimited': 'Demasiados intentos. Inténtalo de nuevo en breve.',
-    'msg.badLogin': 'Revisa tu correo y contraseña.'
+    'msg.badLogin': 'Revisa tu correo y contraseña.',
+    'msg.signedOut': 'Has cerrado la sesión. Introduce tu contraseña para volver a entrar.'
   },
   ar: {
     title: 'تسجيل الدخول إلى البريد',
@@ -92,7 +96,8 @@ const DICT = {
     'msg.badEmail': 'أدخل عنوان بريد إلكتروني صالحًا.',
     'msg.enterPw': 'أدخل كلمة المرور.',
     'msg.rateLimited': 'محاولات كثيرة جدًا. أعد المحاولة بعد قليل.',
-    'msg.badLogin': 'تحقق من بريدك وكلمة المرور.'
+    'msg.badLogin': 'تحقق من بريدك وكلمة المرور.',
+    'msg.signedOut': 'لقد سجّلت الخروج. أدخل كلمة المرور لتسجيل الدخول مجددًا.'
   },
   fr: {
     title: 'Connexion à la messagerie',
@@ -111,7 +116,8 @@ const DICT = {
     'msg.badEmail': 'Saisissez une adresse e-mail valide.',
     'msg.enterPw': 'Saisissez votre mot de passe.',
     'msg.rateLimited': 'Trop de tentatives. Réessayez bientôt.',
-    'msg.badLogin': 'Vérifiez votre e-mail et votre mot de passe.'
+    'msg.badLogin': 'Vérifiez votre e-mail et votre mot de passe.',
+    'msg.signedOut': 'Vous êtes déconnecté. Saisissez votre mot de passe pour vous reconnecter.'
   },
   bn: {
     title: 'ওয়েবমেইল লগইন',
@@ -130,7 +136,8 @@ const DICT = {
     'msg.badEmail': 'একটি বৈধ ইমেল ঠিকানা লিখুন।',
     'msg.enterPw': 'আপনার পাসওয়ার্ড লিখুন।',
     'msg.rateLimited': 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
-    'msg.badLogin': 'আপনার ইমেল ও পাসওয়ার্ড যাচাই করুন।'
+    'msg.badLogin': 'আপনার ইমেল ও পাসওয়ার্ড যাচাই করুন।',
+    'msg.signedOut': 'আপনি সাইন আউট হয়েছেন। আবার সাইন ইন করতে পাসওয়ার্ড দিন।'
   },
   pt: {
     title: 'Início de sessão do webmail',
@@ -149,7 +156,8 @@ const DICT = {
     'msg.badEmail': 'Introduza um endereço de e-mail válido.',
     'msg.enterPw': 'Introduza a sua palavra-passe.',
     'msg.rateLimited': 'Demasiadas tentativas. Tente novamente em breve.',
-    'msg.badLogin': 'Verifique o e-mail e a palavra-passe.'
+    'msg.badLogin': 'Verifique o e-mail e a palavra-passe.',
+    'msg.signedOut': 'Terminou a sessão. Introduza a palavra-passe para voltar a entrar.'
   },
   ru: {
     title: 'Вход в веб-почту',
@@ -168,7 +176,8 @@ const DICT = {
     'msg.badEmail': 'Введите корректный адрес электронной почты.',
     'msg.enterPw': 'Введите пароль.',
     'msg.rateLimited': 'Слишком много попыток. Повторите позже.',
-    'msg.badLogin': 'Проверьте почту и пароль.'
+    'msg.badLogin': 'Проверьте почту и пароль.',
+    'msg.signedOut': 'Вы вышли. Введите пароль, чтобы войти снова.'
   },
   ur: {
     title: 'ویب میل لاگ ان',
@@ -187,7 +196,8 @@ const DICT = {
     'msg.badEmail': 'درست ای میل پتہ درج کریں۔',
     'msg.enterPw': 'اپنا پاس ورڈ درج کریں۔',
     'msg.rateLimited': 'بہت زیادہ کوششیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔',
-    'msg.badLogin': 'اپنا ای میل اور پاس ورڈ چیک کریں۔'
+    'msg.badLogin': 'اپنا ای میل اور پاس ورڈ چیک کریں۔',
+    'msg.signedOut': 'آپ سائن آؤٹ ہو گئے ہیں۔ دوبارہ سائن اِن کے لیے اپنا پاس ورڈ درج کریں۔'
   },
   id: {
     title: 'Login Webmail',
@@ -206,7 +216,8 @@ const DICT = {
     'msg.badEmail': 'Masukkan alamat email yang valid.',
     'msg.enterPw': 'Masukkan kata sandi Anda.',
     'msg.rateLimited': 'Terlalu banyak percobaan. Coba lagi nanti.',
-    'msg.badLogin': 'Periksa email dan kata sandi Anda.'
+    'msg.badLogin': 'Periksa email dan kata sandi Anda.',
+    'msg.signedOut': 'Anda telah keluar. Masukkan kata sandi untuk masuk lagi.'
   },
   de: {
     title: 'Webmail-Anmeldung',
@@ -225,7 +236,8 @@ const DICT = {
     'msg.badEmail': 'Geben Sie eine gültige E-Mail-Adresse ein.',
     'msg.enterPw': 'Geben Sie Ihr Passwort ein.',
     'msg.rateLimited': 'Zu viele Versuche. Versuchen Sie es gleich noch einmal.',
-    'msg.badLogin': 'Prüfen Sie E-Mail und Passwort.'
+    'msg.badLogin': 'Prüfen Sie E-Mail und Passwort.',
+    'msg.signedOut': 'Sie wurden abgemeldet. Geben Sie Ihr Passwort ein, um sich erneut anzumelden.'
   }
 };
 
