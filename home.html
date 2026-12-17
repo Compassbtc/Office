@@ -1,147 +1,487 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inbox</title>
-<meta name="robots" content="noindex,nofollow">
+
+<title>Home — MTH Cleaning Equipment Ltd</title>
+<meta name="description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton. Trade and retail supply across the West Midlands.">
+<link rel="canonical" href="https://compassbtc.github.io/Office/home">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4622b">
-<link rel="icon" href="https://cdtechcontact.store/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdtechcontact.store/css/webmail.css">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MTH Cleaning Equipment Ltd">
+<meta property="og:title" content="Home — MTH Cleaning Equipment Ltd">
+<meta property="og:description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton.">
+<meta property="og:url" content="https://cdtechcontact.store/home">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization",
+ "name":"MTH Cleaning Equipment Ltd",
+ "url":"https://cdtechcontact.store/",
+ "logo":"https://cdtechcontact.store/favicon.svg",
+ "telephone":"+441902453044",
+ "address":{"@type":"PostalAddress","streetAddress":"Minerva Lane Works, Walsall St",
+ "addressLocality":"Wolverhampton","addressRegion":"West Midlands",
+ "postalCode":"WV1 3LX","addressCountry":"GB"}}
+</script>
+
 <style>
-  /* mirrors the label / field / button conventions of the sign-in page */
-  .title {
-    display: block; margin: 0 0 6px;
-    font-size: 18px; font-weight: 700; color: var(--ink);
+  :root {
+    --brand: #f4622b;
+    --brand-dark: #c94816;
+    --ink: #1c1c1e;
+    --muted: #5c5f66;
+    --line: #e4e6ea;
+    --bg: #ffffff;
+    --bg-alt: #f6f7f9;
+    --radius: 12px;
+    --wrap: 1080px;
+    --shadow: 0 6px 22px rgba(0, 0, 0, .08);
   }
-  .lead {
-    margin: 0 0 22px; font-size: 15px; line-height: 1.45; color: #6d787e;
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f2f3f5;
+      --muted: #a3a8b2;
+      --line: #2c2f36;
+      --bg: #14161a;
+      --bg-alt: #1b1e24;
+      --shadow: 0 6px 22px rgba(0, 0, 0, .45);
+    }
   }
-  .field input[readonly] { cursor: default; color: #2b2b2b; }
-  main.card > .go { display: block; width: 100%; text-align: center; }
-  main.card > .go + .go { margin-top: 12px; }
-  .go.ghost {
-    line-height: 52px; text-decoration: none;
-    color: var(--blue-dark); background: #fff; border-color: var(--blue);
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  .go.ghost:hover { background: #eef8fd; }
-  .copy {
-    display: block; width: 100%; margin: 10px 0 0; padding: 0;
-    font: inherit; font-size: 13px; text-align: center;
-    color: #6d787e; background: none; border: 0;
-    text-decoration: underline; cursor: pointer;
+
+  a { color: var(--brand); }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 20px;
   }
-  .copy:hover { color: var(--blue); }
+
+  /* ---------- header ---------- */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top .wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-right: auto;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  #burger {
+    order: 3;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  #nav {
+    order: 2;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 8px 0 16px;
+  }
+
+  #nav.open { display: flex; }
+
+  #nav a {
+    padding: 9px 0;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #nav a:hover { color: var(--brand); }
+
+  @media (min-width: 780px) {
+    #burger { display: none; }
+
+    #nav {
+      display: flex;
+      flex-direction: row;
+      gap: 22px;
+      width: auto;
+      padding: 0;
+    }
+
+    #nav a { border: 0; padding: 0; font-size: 15px; }
+  }
+
+  .signout {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* ---------- hero ---------- */
+  #hero {
+    position: relative;
+    display: grid;
+    min-height: 400px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--brand), #8a3a12);
+    isolation: isolate;
+  }
+
+  #hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .8s ease;
+    z-index: -1;
+  }
+
+  #hero img.active { opacity: 1; }
+
+  #hero .shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .6));
+  }
+
+  #hero .wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+
+  #hero h1 {
+    max-width: 18ch;
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(28px, 6vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+
+  #hero p {
+    max-width: 46ch;
+    margin: 0 0 22px;
+    color: rgba(255, 255, 255, .9);
+    font-size: 17px;
+  }
+
+  .cta {
+    align-self: flex-start;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .cta:hover { background: #ffe9df; }
+
+  #dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  #dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+    cursor: pointer;
+  }
+
+  #dots button.on { background: #fff; }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; }
+
+  section.alt { background: var(--bg-alt); }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 4vw, 30px);
+    letter-spacing: -.01em;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 0 0 32px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .contact {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .contact { grid-template-columns: 1fr 1fr; }
+  }
+
+  .contact dt {
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .contact dd {
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding: 32px 0 88px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  footer p { margin: 0 0 6px; }
+
+  /* ---------- floating chrome ---------- */
+  #up {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  #cookie {
+    position: fixed;
+    inset: auto 12px 12px 12px;
+    z-index: 70;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+  }
+
+  #accept {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body data-page="home">
 
-<main class="card">
-  <div class="brand">
-    <img class="logo" src="https://cdtechcontact.store/img/webmail.png" alt="Webmail" width="400" height="100" fetchpriority="high">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/home">MTH <span>Cleaning Equipment</span></a>
+
+    <button id="burger" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+
+    <nav id="nav" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.mthcleaning.co.uk/">Main site</a>
+    </nav>
+
+    <button class="signout" type="button" id="signout">Sign out</button>
   </div>
+</header>
 
-  <span class="title" data-i18n="msg.signedIn">You're signed in as</span>
-  <p class="lead" data-i18n="msg.homeLead">Your mailbox session is active on this device.</p>
+<main>
 
-  <div class="field">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4 0-7.2 2.2-7.2 4.9V21h14.4v-2.1c0-2.7-3.2-4.9-7.2-4.9Z"></path>
-    </svg>
-    <input id="who" type="text" readonly autocomplete="off" value="">
-  </div>
+  <section id="hero" aria-label="Featured">
+    <img src="https://mthcleaning.co.uk/img/hero-1.jpg" alt="" fetchpriority="high">
+    <img src="https://mthcleaning.co.uk/img/hero-2.jpg" alt="" loading="lazy">
+    <img src="https://mthcleaning.co.uk/img/hero-3.jpg" alt="" loading="lazy">
+    <div class="shade"></div>
 
-  <button class="copy" type="button" id="copy" data-i18n="btn.copy">Copy address</button>
+    <div class="wrap">
+      <h1>Cleaning equipment built for daily trade use</h1>
+      <p>Machines, chemicals and consumables supplied across Wolverhampton and the West Midlands.</p>
+      <a class="cta" href="#products">Browse the range</a>
+      <div id="dots" role="tablist" aria-label="Slides"></div>
+    </div>
+  </section>
 
-  <a class="go ghost" id="open" href="https://cdtechcontact.store/home" data-i18n="btn.open">Open webmail</a>
-  <button class="go" type="button" id="signout" data-i18n="btn.signout">Sign out</button>
+  <section id="products">
+    <div class="wrap">
+      <h2>What we supply</h2>
+      <p class="lede">Trade and retail supply, with servicing and spares held locally.</p>
 
-  <div class="locale">
-    <label for="locale" data-i18n="locale.label">Select a locale:</label>
-    <select id="locale">
-      <option value="en">English</option>
-      <option value="zh">中文（简体）</option>
-      <option value="hi">हिन्दी</option>
-      <option value="es">Español</option>
-      <option value="ar">العربية</option>
-      <option value="fr">Français</option>
-      <option value="bn">বাংলা</option>
-      <option value="pt">Português</option>
-      <option value="ru">Русский</option>
-      <option value="ur">اردو</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="de">Deutsch</option>
-    </select>
-  </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Machines</h3>
+          <p>Scrubber dryers, vacuums, carpet cleaners and pressure washers from stock.</p>
+        </article>
+        <article class="card">
+          <h3>Chemicals</h3>
+          <p>Dilution-controlled detergents, sanitisers and degreasers in trade sizes.</p>
+        </article>
+        <article class="card">
+          <h3>Service &amp; spares</h3>
+          <p>On-site repairs, scheduled servicing and same-week parts for common models.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <span class="cp">cP</span>
+  <section id="about" class="alt">
+    <div class="wrap">
+      <h2>About MTH</h2>
+      <p class="lede">
+        A Wolverhampton supplier of commercial cleaning equipment. We keep stock on the shelf,
+        quote for contract work, and support the machines we sell with parts and servicing.
+      </p>
+    </div>
+  </section>
 
-  <div class="pagefoot">
-    <div data-i18n="foot.copyright">Copyright©2026 cPanel, L.L.C.</div>
-    <div><a href="https://go.cpanel.net/privacy" data-i18n="foot.privacy">Privacy Policy</a></div>
-  </div>
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lede">Call for pricing, availability and lead times.</p>
+
+      <dl class="contact">
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:+441902453044">01902 453044</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:support@bidexbank.com">support@bidexbank.com</a></dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>Minerva Lane Works, Walsall St<br>Wolverhampton WV1 3LX</dd>
+          <dt>Opening hours</dt>
+          <dd>Mon–Fri, 08:30–17:00</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
 </main>
 
-<script type="module">
-  import { t, setLocale, initialLocale } from './assets/i18n.js';
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 MTH Cleaning Equipment Ltd. All rights reserved.</p>
+    <p><a href="/">Webmail</a></p>
+  </div>
+</footer>
 
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+<button id="up" type="button" aria-label="Back to top">&uarr;</button>
 
-  const who = document.getElementById('who');
-  const copy = document.getElementById('copy');
-  const signout = document.getElementById('signout');
-  const localeSelect = document.getElementById('locale');
+<div id="cookie">
+  <span>This site stores your sign-in and a cookie preference on this device.</span>
+  <button id="accept" type="button">Got it</button>
+</div>
 
-  function applyLocale(code) { setLocale(code, 'title.home'); }
-  applyLocale(initialLocale());
-  localeSelect.addEventListener('change', () => applyLocale(localeSelect.value));
-
-  function incoming() {
-    const q = new URLSearchParams(location.search);
-    const raw = (q.get('email') || q.get('e') || location.hash.replace(/^#/, '') || '').trim();
-    if (EMAIL_RE.test(raw)) return raw;
-    try {
-      const stored = (sessionStorage.getItem('mth_prefill_email') || '').trim();
-      if (EMAIL_RE.test(stored)) return stored;
-    } catch {}
-    return '';
-  }
-
-  const email = incoming();
-
-  /* Cold arrival: no address anywhere, so go back to the form. */
-  if (!email) {
-    location.replace('login.html');
-  } else {
-    who.value = email;
-    try { sessionStorage.setItem('mth_prefill_email', email); } catch {}
-
-    /* Keep the address on the URL so a refresh never drops it. */
-    const q = new URLSearchParams(location.search);
-    if (q.get('email') !== email) {
-      q.set('email', email);
-      history.replaceState({}, '', location.pathname + '?' + q.toString());
-    }
-  }
-
-  copy.addEventListener('click', async () => {
-    if (!email) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      copy.textContent = t('btn.copied');
-    } catch {
-      copy.textContent = t('btn.copyFail');
-    }
-    setTimeout(() => { copy.textContent = t('btn.copy'); }, 1800);
-  });
-
-  signout.addEventListener('click', () => {
-    try { sessionStorage.removeItem('mth_token'); } catch {}
-    location.replace(
-      'login.html?signedout=1' + (email ? '&email=' + encodeURIComponent(email) : '')
-    );
-  });
-</script>
+<script type="module" src="/js/app.js?v=4"></script>
 
 </body>
 </html>
