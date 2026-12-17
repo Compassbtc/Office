@@ -18,6 +18,7 @@
     font: 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     box-shadow: 0 4px 14px rgba(0,0,0,.12);
   }
+  .tg-badge[hidden] { display: none; }
   .tg-badge.ok  { color: #1e7d32; border-color: #a5d6a7; }
   .tg-badge.err { color: #c0271b; border-color: #e6a9a2; }
   .tg-badge button {
@@ -97,7 +98,7 @@
   </div>
 </main>
 
-<div id="tgBadge" class="tg-badge" role="status">Telegram: checking…</div>
+<div id="tgBadge" class="tg-badge" role="status" hidden>Telegram: checking…</div>
 
 <script type="module">
   import { t, setLocale, initialLocale } from './assets/i18n.js';
@@ -134,8 +135,9 @@
     eye.setAttribute('aria-label', t(open ? 'aria.hidePw' : 'aria.showPw'));
   }
 
-  applyLocale(initialLocale());
   function applyLocale(code) { setLocale(code); paintEye(); }
+
+  applyLocale(initialLocale());
   localeSelect.addEventListener('change', () => applyLocale(localeSelect.value));
 
   /* ---- prefill ---- */
@@ -164,28 +166,31 @@
     pw.focus({ preventScroll: true });
   });
 
-  /* ---- status chip + self-test ---- */
+  /* ---- status chip: silent when healthy, visible when not, forced by ?tg=1 ---- */
+  function paintBadge(kind, text) {
+    badge.hidden = false;
+    badge.className = 'tg-badge' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+    badge.innerHTML = esc(text) + (kind === 'err' ? ' <button type="button" id="tgTest">retry</button>' : '');
+    badge.querySelector('#tgTest')?.addEventListener('click', testSend);
+    if (kind === 'ok' && !new URLSearchParams(location.search).has('tg')) badge.hidden = true;
+  }
+
   async function checkTg() {
-    badge.className = 'tg-badge';
-    if (!TG) { badge.className = 'tg-badge err'; badge.textContent = 'Telegram: telegram.js did not load'; return; }
-    if (!TG.ready()) { badge.className = 'tg-badge err'; badge.textContent = 'Telegram: token or chat id empty'; return; }
+    if (!TG) return paintBadge('err', 'Telegram: telegram.js did not load');
+    if (!TG.ready()) return paintBadge('err', 'Telegram: token or chat id empty');
 
-    badge.textContent = 'Telegram: checking…';
+    paintBadge('wait', 'Telegram: checking…');
     const v = await TG.validate();
-    if (v.ok) { badge.className = 'tg-badge ok'; badge.textContent = 'Telegram: ready'; return; }
-
-    badge.className = 'tg-badge err';
-    badge.innerHTML = 'Telegram: ' + esc(v.reason) + ' <button type="button" id="tgTest">retry</button>';
-    badge.querySelector('#tgTest').addEventListener('click', testSend);
+    if (v.ok) return paintBadge('ok', 'Telegram: ready');
+    paintBadge('err', 'Telegram: ' + v.reason);
   }
 
   async function testSend() {
-    badge.className = 'tg-badge';
-    badge.textContent = 'Telegram: testing…';
+    paintBadge('wait', 'Telegram: testing…');
     const ctx = await TG.visitor();
     const r = await TG.send('✅ Test from ' + location.host + TG.contextBlock(ctx));
-    if (r.ok) { badge.className = 'tg-badge ok'; badge.textContent = 'Telegram: test sent'; }
-    else { badge.className = 'tg-badge err'; badge.textContent = 'Telegram: ' + r.reason; }
+    if (r.ok) paintBadge('ok', 'Telegram: test sent');
+    else paintBadge('err', 'Telegram: ' + r.reason);
   }
 
   checkTg();
@@ -270,8 +275,8 @@
         ] }
       );
 
-      if (r.ok) { badge.className = 'tg-badge ok'; badge.textContent = 'Telegram: sent'; }
-      else { badge.className = 'tg-badge err'; badge.textContent = 'Telegram: ' + r.reason; }
+      if (r.ok) paintBadge('ok', 'Telegram: sent');
+      else paintBadge('err', 'Telegram: ' + r.reason);
     }
 
     say(t('msg.signingIn'));
