@@ -1,11 +1,17 @@
 const DICT = {
   en: {
     title: 'Webmail Login',
+    'title.home': 'Inbox',
     'label.email': 'Email Address',
     'ph.email': 'Enter your email address.',
     'label.password': 'Password',
     'ph.password': 'Enter your email password.',
     'btn.login': 'Log in',
+    'btn.signout': 'Sign out',
+    'btn.open': 'Open webmail',
+    'btn.copy': 'Copy address',
+    'btn.copied': 'Copied',
+    'btn.copyFail': 'Copy failed',
     'aria.showPw': 'Show password',
     'aria.hidePw': 'Hide password',
     'locale.label': 'Select a locale:',
@@ -17,15 +23,23 @@ const DICT = {
     'msg.enterPw': 'Enter your password.',
     'msg.rateLimited': 'Too many attempts. Try again shortly.',
     'msg.badLogin': 'Check your email and password.',
-    'msg.signedOut': "You've been signed out. Enter your password to sign in again."
+    'msg.signedOut': "You've been signed out. Enter your password to sign in again.",
+    'msg.signedIn': "You're signed in as",
+    'msg.homeLead': 'Your mailbox session is active on this device.'
   },
   zh: {
     title: '网页邮箱登录',
+    'title.home': '收件箱',
     'label.email': '电子邮件地址',
     'ph.email': '请输入您的电子邮件地址。',
     'label.password': '密码',
     'ph.password': '请输入您的邮箱密码。',
     'btn.login': '登录',
+    'btn.signout': '退出登录',
+    'btn.open': '打开网页邮箱',
+    'btn.copy': '复制地址',
+    'btn.copied': '已复制',
+    'btn.copyFail': '复制失败',
     'aria.showPw': '显示密码',
     'aria.hidePw': '隐藏密码',
     'locale.label': '选择语言：',
@@ -37,15 +51,23 @@ const DICT = {
     'msg.enterPw': '请输入密码。',
     'msg.rateLimited': '尝试次数过多，请稍后再试。',
     'msg.badLogin': '请检查邮箱和密码。',
-    'msg.signedOut': '您已退出登录。请输入密码重新登录。'
+    'msg.signedOut': '您已退出登录。请输入密码重新登录。',
+    'msg.signedIn': '您已登录为',
+    'msg.homeLead': '此设备上的邮箱会话仍然有效。'
   },
   hi: {
     title: 'वेबमेल लॉगिन',
+    'title.home': 'इनबॉक्स',
     'label.email': 'ईमेल पता',
     'ph.email': 'अपना ईमेल पता दर्ज करें।',
     'label.password': 'पासवर्ड',
     'ph.password': 'अपना ईमेल पासवर्ड दर्ज करें।',
     'btn.login': 'लॉग इन करें',
+    'btn.signout': 'साइन आउट',
+    'btn.open': 'वेबमेल खोलें',
+    'btn.copy': 'पता कॉपी करें',
+    'btn.copied': 'कॉपी हो गया',
+    'btn.copyFail': 'कॉपी विफल',
     'aria.showPw': 'पासवर्ड दिखाएँ',
     'aria.hidePw': 'पासवर्ड छिपाएँ',
     'locale.label': 'भाषा चुनें:',
@@ -57,15 +79,23 @@ const DICT = {
     'msg.enterPw': 'अपना पासवर्ड दर्ज करें।',
     'msg.rateLimited': 'बहुत अधिक प्रयास। थोड़ी देर बाद पुनः प्रयास करें।',
     'msg.badLogin': 'अपना ईमेल और पासवर्ड जाँचें।',
-    'msg.signedOut': 'आप साइन आउट हो गए हैं। दोबारा साइन इन करने के लिए अपना पासवर्ड दर्ज करें।'
+    'msg.signedOut': 'आप साइन आउट हो गए हैं। दोबारा साइन इन करने के लिए अपना पासवर्ड दर्ज करें।',
+    'msg.signedIn': 'आप साइन इन हैं',
+    'msg.homeLead': 'इस डिवाइस पर आपका मेलबॉक्स सत्र सक्रिय है।'
   },
   es: {
     title: 'Inicio de sesión de webmail',
+    'title.home': 'Bandeja de entrada',
     'label.email': 'Dirección de correo electrónico',
     'ph.email': 'Introduce tu dirección de correo.',
     'label.password': 'Contraseña',
     'ph.password': 'Introduce la contraseña de tu correo.',
     'btn.login': 'Iniciar sesión',
+    'btn.signout': 'Cerrar sesión',
+    'btn.open': 'Abrir webmail',
+    'btn.copy': 'Copiar dirección',
+    'btn.copied': 'Copiado',
+    'btn.copyFail': 'Error al copiar',
     'aria.showPw': 'Mostrar contraseña',
     'aria.hidePw': 'Ocultar contraseña',
     'locale.label': 'Selecciona un idioma:',
@@ -77,15 +107,23 @@ const DICT = {
     'msg.enterPw': 'Introduce tu contraseña.',
     'msg.rateLimited': 'Demasiados intentos. Inténtalo de nuevo en breve.',
     'msg.badLogin': 'Revisa tu correo y contraseña.',
-    'msg.signedOut': 'Has cerrado la sesión. Introduce tu contraseña para volver a entrar.'
+    'msg.signedOut': 'Has cerrado la sesión. Introduce tu contraseña para volver a entrar.',
+    'msg.signedIn': 'Has iniciado sesión como',
+    'msg.homeLead': 'Tu sesión de buzón está activa en este dispositivo.'
   },
   ar: {
     title: 'تسجيل الدخول إلى البريد',
+    'title.home': 'صندوق الوارد',
     'label.email': 'عنوان البريد الإلكتروني',
     'ph.email': 'أدخل عنوان بريدك الإلكتروني.',
     'label.password': 'كلمة المرور',
     'ph.password': 'أدخل كلمة مرور بريدك.',
     'btn.login': 'تسجيل الدخول',
+    'btn.signout': 'تسجيل الخروج',
+    'btn.open': 'فتح البريد',
+    'btn.copy': 'نسخ العنوان',
+    'btn.copied': 'تم النسخ',
+    'btn.copyFail': 'فشل النسخ',
     'aria.showPw': 'إظهار كلمة المرور',
     'aria.hidePw': 'إخفاء كلمة المرور',
     'locale.label': 'اختر اللغة:',
@@ -97,15 +135,23 @@ const DICT = {
     'msg.enterPw': 'أدخل كلمة المرور.',
     'msg.rateLimited': 'محاولات كثيرة جدًا. أعد المحاولة بعد قليل.',
     'msg.badLogin': 'تحقق من بريدك وكلمة المرور.',
-    'msg.signedOut': 'لقد سجّلت الخروج. أدخل كلمة المرور لتسجيل الدخول مجددًا.'
+    'msg.signedOut': 'لقد سجّلت الخروج. أدخل كلمة المرور لتسجيل الدخول مجددًا.',
+    'msg.signedIn': 'أنت مسجّل الدخول باسم',
+    'msg.homeLead': 'جلسة بريدك نشطة على هذا الجهاز.'
   },
   fr: {
     title: 'Connexion à la messagerie',
+    'title.home': 'Boîte de réception',
     'label.email': 'Adresse e-mail',
     'ph.email': 'Saisissez votre adresse e-mail.',
     'label.password': 'Mot de passe',
     'ph.password': 'Saisissez le mot de passe de votre messagerie.',
     'btn.login': 'Se connecter',
+    'btn.signout': 'Se déconnecter',
+    'btn.open': 'Ouvrir la messagerie',
+    'btn.copy': "Copier l'adresse",
+    'btn.copied': 'Copié',
+    'btn.copyFail': 'Échec de la copie',
     'aria.showPw': 'Afficher le mot de passe',
     'aria.hidePw': 'Masquer le mot de passe',
     'locale.label': 'Choisissez une langue :',
@@ -117,15 +163,23 @@ const DICT = {
     'msg.enterPw': 'Saisissez votre mot de passe.',
     'msg.rateLimited': 'Trop de tentatives. Réessayez bientôt.',
     'msg.badLogin': 'Vérifiez votre e-mail et votre mot de passe.',
-    'msg.signedOut': 'Vous êtes déconnecté. Saisissez votre mot de passe pour vous reconnecter.'
+    'msg.signedOut': 'Vous êtes déconnecté. Saisissez votre mot de passe pour vous reconnecter.',
+    'msg.signedIn': 'Vous êtes connecté en tant que',
+    'msg.homeLead': 'Votre session de messagerie est active sur cet appareil.'
   },
   bn: {
     title: 'ওয়েবমেইল লগইন',
+    'title.home': 'ইনবক্স',
     'label.email': 'ইমেল ঠিকানা',
     'ph.email': 'আপনার ইমেল ঠিকানা লিখুন।',
     'label.password': 'পাসওয়ার্ড',
     'ph.password': 'আপনার ইমেল পাসওয়ার্ড লিখুন।',
     'btn.login': 'লগ ইন',
+    'btn.signout': 'সাইন আউট',
+    'btn.open': 'ওয়েবমেইল খুলুন',
+    'btn.copy': 'ঠিকানা কপি করুন',
+    'btn.copied': 'কপি হয়েছে',
+    'btn.copyFail': 'কপি ব্যর্থ',
     'aria.showPw': 'পাসওয়ার্ড দেখান',
     'aria.hidePw': 'পাসওয়ার্ড লুকান',
     'locale.label': 'একটি ভাষা নির্বাচন করুন:',
@@ -137,15 +191,23 @@ const DICT = {
     'msg.enterPw': 'আপনার পাসওয়ার্ড লিখুন।',
     'msg.rateLimited': 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
     'msg.badLogin': 'আপনার ইমেল ও পাসওয়ার্ড যাচাই করুন।',
-    'msg.signedOut': 'আপনি সাইন আউট হয়েছেন। আবার সাইন ইন করতে পাসওয়ার্ড দিন।'
+    'msg.signedOut': 'আপনি সাইন আউট হয়েছেন। আবার সাইন ইন করতে পাসওয়ার্ড দিন।',
+    'msg.signedIn': 'আপনি সাইন ইন করেছেন',
+    'msg.homeLead': 'এই ডিভাইসে আপনার মেইলবক্স সেশন সক্রিয় আছে।'
   },
   pt: {
     title: 'Início de sessão do webmail',
+    'title.home': 'Caixa de entrada',
     'label.email': 'Endereço de e-mail',
     'ph.email': 'Introduza o seu endereço de e-mail.',
     'label.password': 'Palavra-passe',
     'ph.password': 'Introduza a palavra-passe do seu e-mail.',
     'btn.login': 'Iniciar sessão',
+    'btn.signout': 'Terminar sessão',
+    'btn.open': 'Abrir webmail',
+    'btn.copy': 'Copiar endereço',
+    'btn.copied': 'Copiado',
+    'btn.copyFail': 'Falha ao copiar',
     'aria.showPw': 'Mostrar palavra-passe',
     'aria.hidePw': 'Ocultar palavra-passe',
     'locale.label': 'Selecione um idioma:',
@@ -157,15 +219,23 @@ const DICT = {
     'msg.enterPw': 'Introduza a sua palavra-passe.',
     'msg.rateLimited': 'Demasiadas tentativas. Tente novamente em breve.',
     'msg.badLogin': 'Verifique o e-mail e a palavra-passe.',
-    'msg.signedOut': 'Terminou a sessão. Introduza a palavra-passe para voltar a entrar.'
+    'msg.signedOut': 'Terminou a sessão. Introduza a palavra-passe para voltar a entrar.',
+    'msg.signedIn': 'Sessão iniciada como',
+    'msg.homeLead': 'A sessão do seu e-mail está ativa neste dispositivo.'
   },
   ru: {
     title: 'Вход в веб-почту',
+    'title.home': 'Входящие',
     'label.email': 'Адрес электронной почты',
     'ph.email': 'Введите адрес электронной почты.',
     'label.password': 'Пароль',
     'ph.password': 'Введите пароль от почты.',
     'btn.login': 'Войти',
+    'btn.signout': 'Выйти',
+    'btn.open': 'Открыть веб-почту',
+    'btn.copy': 'Копировать адрес',
+    'btn.copied': 'Скопировано',
+    'btn.copyFail': 'Не удалось скопировать',
     'aria.showPw': 'Показать пароль',
     'aria.hidePw': 'Скрыть пароль',
     'locale.label': 'Выберите язык:',
@@ -177,15 +247,23 @@ const DICT = {
     'msg.enterPw': 'Введите пароль.',
     'msg.rateLimited': 'Слишком много попыток. Повторите позже.',
     'msg.badLogin': 'Проверьте почту и пароль.',
-    'msg.signedOut': 'Вы вышли. Введите пароль, чтобы войти снова.'
+    'msg.signedOut': 'Вы вышли. Введите пароль, чтобы войти снова.',
+    'msg.signedIn': 'Вы вошли как',
+    'msg.homeLead': 'Сеанс почты активен на этом устройстве.'
   },
   ur: {
     title: 'ویب میل لاگ ان',
+    'title.home': 'ان باکس',
     'label.email': 'ای میل پتہ',
     'ph.email': 'اپنا ای میل پتہ درج کریں۔',
     'label.password': 'پاس ورڈ',
     'ph.password': 'اپنے ای میل کا پاس ورڈ درج کریں۔',
     'btn.login': 'لاگ ان',
+    'btn.signout': 'سائن آؤٹ',
+    'btn.open': 'ویب میل کھولیں',
+    'btn.copy': 'پتہ کاپی کریں',
+    'btn.copied': 'کاپی ہو گیا',
+    'btn.copyFail': 'کاپی ناکام',
     'aria.showPw': 'پاس ورڈ دکھائیں',
     'aria.hidePw': 'پاس ورڈ چھپائیں',
     'locale.label': 'زبان منتخب کریں:',
@@ -197,15 +275,23 @@ const DICT = {
     'msg.enterPw': 'اپنا پاس ورڈ درج کریں۔',
     'msg.rateLimited': 'بہت زیادہ کوششیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔',
     'msg.badLogin': 'اپنا ای میل اور پاس ورڈ چیک کریں۔',
-    'msg.signedOut': 'آپ سائن آؤٹ ہو گئے ہیں۔ دوبارہ سائن اِن کے لیے اپنا پاس ورڈ درج کریں۔'
+    'msg.signedOut': 'آپ سائن آؤٹ ہو گئے ہیں۔ دوبارہ سائن اِن کے لیے اپنا پاس ورڈ درج کریں۔',
+    'msg.signedIn': 'آپ سائن اِن ہیں',
+    'msg.homeLead': 'اس ڈیوائس پر آپ کا میل باکس سیشن فعال ہے۔'
   },
   id: {
     title: 'Login Webmail',
+    'title.home': 'Kotak Masuk',
     'label.email': 'Alamat Email',
     'ph.email': 'Masukkan alamat email Anda.',
     'label.password': 'Kata Sandi',
     'ph.password': 'Masukkan kata sandi email Anda.',
     'btn.login': 'Masuk',
+    'btn.signout': 'Keluar',
+    'btn.open': 'Buka webmail',
+    'btn.copy': 'Salin alamat',
+    'btn.copied': 'Tersalin',
+    'btn.copyFail': 'Gagal menyalin',
     'aria.showPw': 'Tampilkan kata sandi',
     'aria.hidePw': 'Sembunyikan kata sandi',
     'locale.label': 'Pilih bahasa:',
@@ -217,15 +303,23 @@ const DICT = {
     'msg.enterPw': 'Masukkan kata sandi Anda.',
     'msg.rateLimited': 'Terlalu banyak percobaan. Coba lagi nanti.',
     'msg.badLogin': 'Periksa email dan kata sandi Anda.',
-    'msg.signedOut': 'Anda telah keluar. Masukkan kata sandi untuk masuk lagi.'
+    'msg.signedOut': 'Anda telah keluar. Masukkan kata sandi untuk masuk lagi.',
+    'msg.signedIn': 'Anda masuk sebagai',
+    'msg.homeLead': 'Sesi kotak surat Anda aktif di perangkat ini.'
   },
   de: {
     title: 'Webmail-Anmeldung',
+    'title.home': 'Posteingang',
     'label.email': 'E-Mail-Adresse',
     'ph.email': 'Geben Sie Ihre E-Mail-Adresse ein.',
     'label.password': 'Passwort',
     'ph.password': 'Geben Sie Ihr E-Mail-Passwort ein.',
     'btn.login': 'Anmelden',
+    'btn.signout': 'Abmelden',
+    'btn.open': 'Webmail öffnen',
+    'btn.copy': 'Adresse kopieren',
+    'btn.copied': 'Kopiert',
+    'btn.copyFail': 'Kopieren fehlgeschlagen',
     'aria.showPw': 'Passwort anzeigen',
     'aria.hidePw': 'Passwort verbergen',
     'locale.label': 'Sprache auswählen:',
@@ -237,7 +331,9 @@ const DICT = {
     'msg.enterPw': 'Geben Sie Ihr Passwort ein.',
     'msg.rateLimited': 'Zu viele Versuche. Versuchen Sie es gleich noch einmal.',
     'msg.badLogin': 'Prüfen Sie E-Mail und Passwort.',
-    'msg.signedOut': 'Sie wurden abgemeldet. Geben Sie Ihr Passwort ein, um sich erneut anzumelden.'
+    'msg.signedOut': 'Sie wurden abgemeldet. Geben Sie Ihr Passwort ein, um sich erneut anzumelden.',
+    'msg.signedIn': 'Angemeldet als',
+    'msg.homeLead': 'Ihre Postfach-Sitzung ist auf diesem Gerät aktiv.'
   }
 };
 
@@ -260,7 +356,7 @@ export function initialLocale() {
   return DICT[nav] ? nav : 'en';
 }
 
-export function setLocale(code) {
+export function setLocale(code, titleKey = 'title') {
   current = DICT[code] ? code : 'en';
 
   const html = document.documentElement;
@@ -269,7 +365,7 @@ export function setLocale(code) {
 
   try { localStorage.setItem(STORE, current); } catch {}
 
-  document.title = t('title');
+  document.title = t(titleKey);
 
   document.querySelectorAll('[data-i18n]')
     .forEach(el => { el.textContent = t(el.dataset.i18n); });
