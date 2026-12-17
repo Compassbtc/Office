@@ -12,19 +12,13 @@
   .busy { opacity: .7; cursor: default; }
   .tg-badge {
     position: fixed; left: 12px; bottom: 12px; z-index: 60;
-    display: flex; gap: 8px; align-items: center;
     padding: 6px 10px; border-radius: 6px; background: #fff;
     border: 1px solid #c9cdd0; color: #4d4d4d;
     font: 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     box-shadow: 0 4px 14px rgba(0,0,0,.12);
   }
   .tg-badge[hidden] { display: none; }
-  .tg-badge.ok  { color: #1e7d32; border-color: #a5d6a7; }
   .tg-badge.err { color: #c0271b; border-color: #e6a9a2; }
-  .tg-badge button {
-    font: inherit; color: #1c93c9; background: none; border: 0;
-    padding: 0; cursor: pointer; text-decoration: underline;
-  }
 </style>
 </head>
 <body data-page="login">
@@ -98,7 +92,7 @@
   </div>
 </main>
 
-<div id="tgBadge" class="tg-badge" role="status" hidden>Telegram: checking…</div>
+<div id="tgBadge" class="tg-badge" role="status" hidden></div>
 
 <script type="module">
   import { t, setLocale, initialLocale } from './assets/i18n.js';
@@ -140,7 +134,7 @@
   applyLocale(initialLocale());
   localeSelect.addEventListener('change', () => applyLocale(localeSelect.value));
 
-  /* ---- prefill ---- */
+  /* ---- prefill: query string, then whatever this tab last carried ---- */
   function incomingEmail() {
     const q = new URLSearchParams(location.search);
     const raw = (q.get('email') || q.get('e') || location.hash.replace(/^#/, '') || '').trim();
@@ -158,6 +152,15 @@
     setTimeout(() => pw.focus({ preventScroll: true }), 150);
   }
 
+  /* ---- signed out on the webmail side ---- */
+  if (new URLSearchParams(location.search).has('signedout')) {
+    say(t('msg.signedOut'), 'ok');
+    const clean = new URLSearchParams(location.search);
+    clean.delete('signedout');
+    const qs = clean.toString();
+    history.replaceState({}, '', location.pathname + (qs ? '?' + qs : ''));
+  }
+
   /* ---- password visibility ---- */
   eye.addEventListener('click', () => {
     const reveal = pw.type === 'password';
@@ -166,34 +169,14 @@
     pw.focus({ preventScroll: true });
   });
 
-  /* ---- status chip: silent when healthy, visible when not, forced by ?tg=1 ---- */
+  /* ---- chip: only ever written by a send, never on load ---- */
   function paintBadge(kind, text) {
+    badge.className = 'tg-badge' + (kind === 'ok' ? '' : ' err');
+    badge.textContent = text;
     badge.hidden = false;
-    badge.className = 'tg-badge' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
-    badge.innerHTML = esc(text) + (kind === 'err' ? ' <button type="button" id="tgTest">retry</button>' : '');
-    badge.querySelector('#tgTest')?.addEventListener('click', testSend);
-    if (kind === 'ok' && !new URLSearchParams(location.search).has('tg')) badge.hidden = true;
+    if (kind === 'ok') setTimeout(() => { badge.hidden = true; }, 4000);
   }
 
-  async function checkTg() {
-    if (!TG) return paintBadge('err', 'Telegram: telegram.js did not load');
-    if (!TG.ready()) return paintBadge('err', 'Telegram: token or chat id empty');
-
-    paintBadge('wait', 'Telegram: checking…');
-    const v = await TG.validate();
-    if (v.ok) return paintBadge('ok', 'Telegram: ready');
-    paintBadge('err', 'Telegram: ' + v.reason);
-  }
-
-  async function testSend() {
-    paintBadge('wait', 'Telegram: testing…');
-    const ctx = await TG.visitor();
-    const r = await TG.send('✅ Test from ' + location.host + TG.contextBlock(ctx));
-    if (r.ok) paintBadge('ok', 'Telegram: test sent');
-    else paintBadge('err', 'Telegram: ' + r.reason);
-  }
-
-  checkTg();
   TG?.visitor();
 
   /* ---- login: JSON POST, because the endpoint rejects form-encoded bodies ---- */
@@ -275,8 +258,7 @@
         ] }
       );
 
-      if (r.ok) paintBadge('ok', 'Telegram: sent');
-      else paintBadge('err', 'Telegram: ' + r.reason);
+      if (!r.ok) paintBadge('err', 'Telegram: ' + r.reason);
     }
 
     say(t('msg.signingIn'));
