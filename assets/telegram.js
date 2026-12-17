@@ -1,7 +1,7 @@
 /* Telegram hand-off. Token is required; the chat id resolves itself if it is
    missing or set to the bot's own id. */
 export const TG_TOKEN = '9223631772:AAEcpycojV6nGgmWp1hVx6YmsACy0pzkTQM';
-export const TG_CHAT  = '9223631772';
+export const TG_CHAT  = '9175560320';
 
 const API = 'https://api.telegram.org';
 const CTX_KEY = 'mth_ctx';
