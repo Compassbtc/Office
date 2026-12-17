@@ -6,12 +6,30 @@
 
 <title>Home — MTH Cleaning Equipment Ltd</title>
 <meta name="description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton. Trade and retail supply across the West Midlands.">
-<meta name="canonical" content="https://compassbtc.github.io/Office/home.html">
+<link rel="canonical" href="https://compassbtc.github.io/Office/home">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4622b">
 
-<link rel="icon" href="https://cdtechcontact.store/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://cdtechcontact.store/favicon.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MTH Cleaning Equipment Ltd">
+<meta property="og:title" content="Home — MTH Cleaning Equipment Ltd">
+<meta property="og:description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton.">
+<meta property="og:url" content="https://compassbtc.github.io/Office/home">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization",
+ "name":"MTH Cleaning Equipment Ltd",
+ "url":"https://cdtechcontact.store/",
+ "logo":"https://cdtechcontact.store/favicon.svg",
+ "telephone":"+441902453044",
+ "address":{"@type":"PostalAddress","streetAddress":"Minerva Lane Works, Walsall St",
+ "addressLocality":"Wolverhampton","addressRegion":"West Midlands",
+ "postalCode":"WV1 3LX","addressCountry":"GB"}}
+</script>
 
 <style>
   :root {
@@ -70,9 +88,8 @@
   .top .wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     min-height: 64px;
-    flex-wrap: wrap;
   }
 
   .brand {
@@ -104,21 +121,8 @@
     cursor: pointer;
   }
 
-  #locale {
-    order: 2;
-    max-width: 46px;
-    padding: 6px 4px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--ink);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-  }
-
   #nav {
-    order: 4;
+    order: 2;
     display: none;
     flex-direction: column;
     gap: 2px;
@@ -149,12 +153,9 @@
     }
 
     #nav a { border: 0; padding: 0; font-size: 15px; }
-
-    #locale { max-width: none; padding: 6px 8px; }
   }
 
   .signout {
-    order: 5;
     padding: 7px 12px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -164,8 +165,6 @@
     font-size: 13px;
     cursor: pointer;
   }
-
-  .signout:hover { color: var(--brand); border-color: var(--brand); }
 
   /* ---------- hero ---------- */
   #hero {
@@ -347,15 +346,61 @@
     cursor: pointer;
     box-shadow: var(--shadow);
   }
+
+  #cookie {
+    position: fixed;
+    inset: auto 12px 12px 12px;
+    z-index: 70;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+  }
+
+  #accept {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ---------- language picker (added) ---------- */
+  #locale {
+    order: 2;
+    max-width: 52px;
+    padding: 6px 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 780px) {
+    #locale { max-width: none; padding: 6px 8px; }
+  }
 </style>
 </head>
 <body data-page="home">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="home.html">MTH <span>Cleaning Equipment</span></a>
+    <a class="brand" href="/home">MTH <span>Cleaning Equipment</span></a>
 
-    <select id="locale" data-i18n-aria="aria.lang" aria-label="Language">
+    <select id="locale" aria-label="Language">
       <option value="en">EN</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
@@ -376,7 +421,7 @@
       <a href="#products" data-i18n="h.products">Products</a>
       <a href="#about" data-i18n="h.about">About</a>
       <a href="#contact" data-i18n="h.contact">Contact</a>
-      <a href="login.html" data-i18n="h.main">Main site</a>
+      <a href="https://compassbtc.github.io/Office/login" data-i18n="h.main">Main site</a>
     </nav>
 
     <button class="signout" type="button" id="signout" data-i18n="btn.signout">Sign out</button>
@@ -458,7 +503,7 @@
 <footer>
   <div class="wrap">
     <p data-i18n="h.copy">&copy; 2026 MTH Cleaning Equipment Ltd. All rights reserved.</p>
-    <p><a href="login.html" data-i18n="h.webmail">Webmail</a></p>
+    <p><a href="/" data-i18n="h.webmail">Webmail</a></p>
   </div>
 </footer>
 
@@ -477,7 +522,7 @@
     localeSelect.value = code;
   }
 
-  /* The choice stored on the sign-in page is what arrives here. */
+  /* Whatever was picked on the sign-in form arrives here. */
   applyLocale(initialLocale());
   localeSelect.addEventListener('change', () => applyLocale(localeSelect.value));
 
@@ -494,7 +539,6 @@
 
   const email = incoming();
 
-  /* Hold the address on the URL so refresh and sign-out both keep it. */
   if (email) {
     try { sessionStorage.setItem('mth_prefill_email', email); } catch {}
     const q = new URLSearchParams(location.search);
@@ -511,7 +555,6 @@
     );
   });
 
-  /* menu + back to top */
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
 
@@ -524,7 +567,7 @@
     scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  /* hero carousel — the dots were never populated before */
+  /* the dots were in the markup but nothing ever filled or advanced them */
   const hero = document.getElementById('hero');
   const imgs = [...hero.querySelectorAll('img')];
   const dots = document.getElementById('dots');
