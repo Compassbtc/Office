@@ -6,25 +6,24 @@
 
 <title>Home — MTH Cleaning Equipment Ltd</title>
 <meta name="description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton. Trade and retail supply across the West Midlands.">
-<link rel="canonical" href="https://compassbtc.github.io/Office/home">
+<link rel="canonical" href="https://compassbtc.github.io/Office/home.html">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4622b">
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4622b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4622b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MTH Cleaning Equipment Ltd">
 <meta property="og:title" content="Home — MTH Cleaning Equipment Ltd">
 <meta property="og:description" content="Cleaning equipment and supplies from MTH Cleaning Equipment Ltd, Wolverhampton.">
-<meta property="og:url" content="https://compassbtc.github.io/Office/home">
+<meta property="og:url" content="https://compassbtc.github.io/Office/home.html">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization",
  "name":"MTH Cleaning Equipment Ltd",
  "url":"https://cdtechcontact.store/",
- "logo":"https://cdtechcontact.store/favicon.svg",
+ "logo":"https://mthcleaning.co.uk/images/logo.jpg",
  "telephone":"+441902453044",
  "address":{"@type":"PostalAddress","streetAddress":"Minerva Lane Works, Walsall St",
  "addressLocality":"Wolverhampton","addressRegion":"West Midlands",
@@ -58,6 +57,8 @@
 
   * { box-sizing: border-box; }
 
+  [hidden] { display: none !important; }
+
   html { scroll-behavior: smooth; }
 
   body {
@@ -68,6 +69,8 @@
   }
 
   a { color: var(--brand); }
+
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
   .wrap {
     width: 100%;
@@ -349,7 +352,7 @@
 
   #cookie {
     position: fixed;
-    inset: auto 12px 12px 12px;
+    inset: auto 12px 68px 12px;
     z-index: 70;
     display: flex;
     flex-wrap: wrap;
@@ -375,7 +378,7 @@
     cursor: pointer;
   }
 
-  /* ---------- language picker (added) ---------- */
+  /* ---------- language picker ---------- */
   #locale {
     order: 2;
     max-width: 52px;
@@ -398,208 +401,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/home">MTH <span>Cleaning Equipment</span></a>
+    <a class="brand" href="home.html">MTH <span>Cleaning Equipment</span></a>
 
     <select id="locale" aria-label="Language">
       <option value="en">EN</option>
-      <option value="zh">中文</option>
-      <option value="hi">हिन्दी</option>
-      <option value="es">ES</option>
-      <option value="ar">العربية</option>
-      <option value="fr">FR</option>
-      <option value="bn">বাংলা</option>
-      <option value="pt">PT</option>
-      <option value="ru">Русский</option>
-      <option value="ur">اردو</option>
-      <option value="id">ID</option>
-      <option value="de">DE</option>
-    </select>
-
-    <button id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n="h.menu">Menu</button>
-
-    <nav id="nav" aria-label="Main">
-      <a href="#products" data-i18n="h.products">Products</a>
-      <a href="#about" data-i18n="h.about">About</a>
-      <a href="#contact" data-i18n="h.contact">Contact</a>
-      <a href="https://compassbtc.github.io/Office/login" data-i18n="h.main">Main site</a>
-    </nav>
-
-    <button class="signout" type="button" id="signout" data-i18n="btn.signout">Sign out</button>
-  </div>
-</header>
-
-<main>
-
-    <section id="hero" aria-label="Featured">
-    <img src="https://mthcleaning.co.uk/img/hero-1.jpg" alt="" fetchpriority="high">
-    <img src="https://mthcleaning.co.uk/img/hero-2.jpg" alt="" loading="lazy">
-    <img src="https://mthcleaning.co.uk/img/hero-3.jpg" alt="" loading="lazy">
-    <div class="shade"></div>
-
-    <div class="wrap">
-      <h1 data-i18n="h.h1">Cleaning equipment built for daily trade use</h1>
-      <p data-i18n="h.p">Machines, chemicals and consumables supplied across Wolverhampton and the West Midlands.</p>
-      <a class="cta" href="#products" data-i18n="h.cta">Browse the range</a>
-      <div id="dots" role="tablist" aria-label="Slides"></div>
-    </div>
-  </section>
-
-  <section id="products">
-    <div class="wrap">
-      <h2 data-i18n="h.prodH">What we supply</h2>
-      <p class="lede" data-i18n="h.prodL">Trade and retail supply, with servicing and spares held locally.</p>
-
-      <div class="grid">
-        <article class="card">
-          <h3 data-i18n="h.m1">Machines</h3>
-          <p data-i18n="h.m1p">Scrubber dryers, vacuums, carpet cleaners and pressure washers from stock.</p>
-        </article>
-        <article class="card">
-          <h3 data-i18n="h.m2">Chemicals</h3>
-          <p data-i18n="h.m2p">Dilution-controlled detergents, sanitisers and degreasers in trade sizes.</p>
-        </article>
-        <article class="card">
-          <h3 data-i18n="h.m3">Service &amp; spares</h3>
-          <p data-i18n="h.m3p">On-site repairs, scheduled servicing and same-week parts for common models.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="alt">
-    <div class="wrap">
-      <h2 data-i18n="h.aboutH">About MTH</h2>
-      <p class="lede" data-i18n="h.aboutP">
-        A Wolverhampton supplier of commercial cleaning equipment. We keep stock on the shelf,
-        quote for contract work, and support the machines we sell with parts and servicing.
-      </p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <h2 data-i18n="h.contH">Contact</h2>
-      <p class="lede" data-i18n="h.contL">Call for pricing, availability and lead times.</p>
-
-      <dl class="contact">
-        <div>
-          <dt data-i18n="h.phone">Phone</dt>
-          <dd><a href="tel:+441902453044">01902 453044</a></dd>
-          <dt data-i18n="h.email">Email</dt>
-          <dd><a href="mailto:support@webmail.com">support@webmail.com</a></dd>
-        </div>
-        <div>
-          <dt data-i18n="h.addr">Address</dt>
-          <dd>Minerva Lane Works, Walsall St<br>Wolverhampton WV1 3LX</dd>
-          <dt data-i18n="h.hours">Opening hours</dt>
-          <dd data-i18n="h.hoursV">Mon–Fri, 08:30–17:00</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <p data-i18n="h.copy">&copy; 2026 MTH Cleaning Equipment Ltd. All rights reserved.</p>
-    <p><a href="/" data-i18n="h.webmail">Webmail</a></p>
-  </div>
-</footer>
-
-<button id="up" type="button" aria-label="Back to top">&uarr;</button>
-
-<script type="module">
-  import { t, setLocale, initialLocale } from './assets/i18n.js';
-
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  const localeSelect = document.getElementById('locale');
-  const signout = document.getElementById('signout');
-
-  function applyLocale(code) {
-    setLocale(code, 'h.title');
-    localeSelect.value = code;
-  }
-
-  /* Whatever was picked on the sign-in form arrives here. */
-  applyLocale(initialLocale());
-  localeSelect.addEventListener('change', () => applyLocale(localeSelect.value));
-
-  function incoming() {
-    const q = new URLSearchParams(location.search);
-    const raw = (q.get('email') || q.get('e') || location.hash.replace(/^#/, '') || '').trim();
-    if (EMAIL_RE.test(raw)) return raw;
-    try {
-      const stored = (sessionStorage.getItem('mth_prefill_email') || '').trim();
-      if (EMAIL_RE.test(stored)) return stored;
-    } catch {}
-    return '';
-  }
-
-  const email = incoming();
-
-  if (email) {
-    try { sessionStorage.setItem('mth_prefill_email', email); } catch {}
-    const q = new URLSearchParams(location.search);
-    if (q.get('email') !== email) {
-      q.set('email', email);
-      history.replaceState({}, '', location.pathname + '?' + q.toString());
-    }
-  }
-
-  signout.addEventListener('click', () => {
-    try { sessionStorage.removeItem('mth_token'); } catch {}
-    location.replace(
-      'login.html?signedout=1' + (email ? '&email=' + encodeURIComponent(email) : '')
-    );
-  });
-
-  const burger = document.getElementById('burger');
-  const nav = document.getElementById('nav');
-
-  burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
-  });
-
-  document.getElementById('up').addEventListener('click', () => {
-    scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* the dots were in the markup but nothing ever filled or advanced them */
-  const hero = document.getElementById('hero');
-  const imgs = [...hero.querySelectorAll('img')];
-  const dots = document.getElementById('dots');
-  let cur = 0;
-  let timer;
-
-  const show = (i) => {
-    imgs[cur].classList.remove('active');
-    dots.children[cur].classList.remove('on');
-    cur = i;
-    imgs[cur].classList.add('active');
-    dots.children[cur].classList.add('on');
-  };
-
-  imgs.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = i ? '' : 'on';
-    b.setAttribute('aria-label', 'Slide ' + (i + 1));
-    b.addEventListener('click', () => { show(i); restart(); });
-    dots.appendChild(b);
-  });
-
-  imgs[0].classList.add('active');
-
-  const start = () => { timer = setInterval(() => show((cur + 1) % imgs.length), 5000); };
-  const restart = () => { clearInterval(timer); start(); };
-
-  start();
-  hero.addEventListener('mouseenter', () => clearInterval(timer));
-  hero.addEventListener('mouseleave', start);
-</script>
-
-</body>
-</html>
+      <option value="zh
